@@ -141,6 +141,7 @@ test("hasAsyncDisposable does not return true for only Symbol.dispose", (t) => {
 
 test("works with class instances", (t) => {
   class Resource {
+    // biome-ignore lint/style/useThisInClassMethods: This fixture tests a prototype method without instance state.
     [Symbol.dispose]() {
       // This test double intentionally has no disposal work.
     }
@@ -151,6 +152,7 @@ test("works with class instances", (t) => {
 
 test("works with async class instances", (t) => {
   class AsyncResource {
+    // biome-ignore lint/style/useThisInClassMethods: This fixture tests a prototype method without instance state.
     async [Symbol.asyncDispose]() {
       // This test double intentionally has no disposal work.
     }
