@@ -160,3 +160,19 @@ test("works with async class instances", (t) => {
 
   t.true(hasAsyncDisposable(new AsyncResource()));
 });
+
+test("detects callable resources without invoking their disposal methods", (t) => {
+  let calls = 0;
+  const resource = () => undefined;
+  resource[Symbol.dispose] = () => {
+    calls += 1;
+  };
+  resource[Symbol.asyncDispose] = () => {
+    calls += 1;
+    return Promise.resolve();
+  };
+
+  t.true(hasDisposable(resource));
+  t.true(hasAsyncDisposable(resource));
+  t.is(calls, 0);
+});

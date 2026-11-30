@@ -51,9 +51,9 @@ hasAsyncDisposable(asyncResource);
 
 ### hasDisposable(value)
 
-Returns `true` when `value[Symbol.dispose]` is a function, including methods
-inherited through the prototype chain. Nullish values return `false`. Primitive
-values can return `true` when their boxed prototype defines the method.
+Returns `true` when an object or function has a callable `Symbol.dispose`,
+including methods inherited through the prototype chain. All primitive values,
+including `null` and `undefined`, return `false`. The method is not invoked.
 
 Returns `true` if the value has a `Symbol.dispose` method.
 
@@ -65,9 +65,9 @@ The value to check.
 
 ### hasAsyncDisposable(value)
 
-Returns `true` when `value[Symbol.asyncDispose]` is a function, including
-inherited methods. Nullish values return `false`. Primitive values can return
-`true` when their boxed prototype defines the method.
+Returns `true` when an object or function has a callable `Symbol.asyncDispose`,
+including inherited methods. All primitive values, including `null` and
+`undefined`, return `false`. The method is not invoked.
 
 Returns `true` if the value has a `Symbol.asyncDispose` method.
 
