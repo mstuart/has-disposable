@@ -1,3 +1,4 @@
+// biome-ignore-all lint/style/noExcessiveClassesPerFile: The test fixtures cover both synchronous and asynchronous disposal.
 import test from "ava";
 import hasDisposable, { hasAsyncDisposable } from "./index.js";
 
