@@ -54,8 +54,7 @@ hasAsyncDisposable(asyncResource);
 Returns `true` when an object or function has a callable `Symbol.dispose`,
 including methods inherited through the prototype chain. All primitive values,
 including `null` and `undefined`, return `false`. The method is not invoked.
-
-Returns `true` if the value has a `Symbol.dispose` method.
+An own non-callable property shadows an inherited disposal method.
 
 #### value
 
@@ -68,8 +67,7 @@ The value to check.
 Returns `true` when an object or function has a callable `Symbol.asyncDispose`,
 including inherited methods. All primitive values, including `null` and
 `undefined`, return `false`. The method is not invoked.
-
-Returns `true` if the value has a `Symbol.asyncDispose` method.
+An own non-callable property shadows an inherited async disposal method.
 
 #### value
 
