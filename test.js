@@ -176,3 +176,20 @@ test("detects callable resources without invoking their disposal methods", (t) =
   t.true(hasAsyncDisposable(resource));
   t.is(calls, 0);
 });
+
+test("own non-callable properties shadow inherited disposal methods", (t) => {
+  const prototype = {
+    [Symbol.dispose]: () => undefined,
+    [Symbol.asyncDispose]: () => Promise.resolve(),
+  };
+  const resource = Object.create(prototype);
+
+  t.true(hasDisposable(resource));
+  t.true(hasAsyncDisposable(resource));
+
+  resource[Symbol.dispose] = undefined;
+  resource[Symbol.asyncDispose] = null;
+
+  t.false(hasDisposable(resource));
+  t.false(hasAsyncDisposable(resource));
+});
