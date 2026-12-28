@@ -12,7 +12,8 @@ export default function hasDisposable(value) {
     return false;
   }
 
-  return typeof value[Symbol.dispose] === "function"; // eslint-disable-line no-use-extend-native/no-use-extend-native
+  const { dispose } = Symbol;
+  return typeof dispose === "symbol" && typeof value[dispose] === "function";
 }
 
 /**
@@ -29,5 +30,9 @@ export function hasAsyncDisposable(value) {
     return false;
   }
 
-  return typeof value[Symbol.asyncDispose] === "function"; // eslint-disable-line no-use-extend-native/no-use-extend-native
+  const { asyncDispose } = Symbol;
+  return (
+    typeof asyncDispose === "symbol" &&
+    typeof value[asyncDispose] === "function"
+  );
 }

@@ -1,3 +1,5 @@
+import { execFileSync } from "node:child_process";
+import process from "node:process";
 import test from "ava";
 import hasDisposable, { hasAsyncDisposable } from "./index.js";
 
@@ -42,3 +44,19 @@ test.serial(
     }
   }
 );
+
+test("missing disposal symbols do not read the string key undefined", (t) => {
+  const script = `
+    globalThis.Symbol = {};
+    const {default: hasDisposable, hasAsyncDisposable} =
+      await import(${JSON.stringify(new URL("./index.js", import.meta.url).href)});
+    const value = { undefined() {} };
+    console.log(JSON.stringify([hasDisposable(value), hasAsyncDisposable(value)]));
+  `;
+  const result = execFileSync(
+    process.execPath,
+    ["--input-type=module", "--eval", script],
+    { encoding: "utf8" }
+  );
+  t.deepEqual(JSON.parse(result), [false, false]);
+});
